@@ -1,0 +1,114 @@
+{
+  "bars_built": {
+    "M15": {
+      "EURUSD": {
+        "count": 42,
+        "last_bar_utc": "2026-01-15T03:45:00Z"
+      },
+      "USDJPY": {
+        "count": 42,
+        "last_bar_utc": "2026-01-15T03:45:00Z"
+      }
+    },
+    "M5": {
+      "EURUSD": {
+        "count": 27,
+        "last_bar_utc": "2026-01-15T03:55:00Z"
+      },
+      "USDJPY": {
+        "count": 27,
+        "last_bar_utc": "2026-01-15T03:55:00Z"
+      }
+    }
+  },
+  "bars_warmed": true,
+  "blocked_by_reason": {
+    "session": 4
+  },
+  "cap_rejects": 0,
+  "config_market_source": "mt5",
+  "cooldown_rejects": 0,
+  "daily_drawdown_pct": 0.0,
+  "daily_start_equity": 100000.0,
+  "decision_timeframe": "M15",
+  "disarm_reason": null,
+  "edge": "curry",
+  "equity_now": 100000.0,
+  "exit_code": 0,
+  "headroom_daily_pct": 1.0,
+  "headroom_max_pct": 1.0,
+  "intents_blocked": {},
+  "intents_emitted": 0,
+  "journal_path": "omega-journal.jsonl",
+  "market_source": "mt5",
+  "market_source_warning": null,
+  "max_drawdown_pct": 0.0,
+  "min_bar_closed_violations": 0,
+  "minutes": 20,
+  "next_bar_utc": "2026-01-15T02:15:00Z",
+  "next_m15_close_utc": "2026-01-15T02:15:00Z",
+  "next_m5_close_utc": "2026-01-15T02:05:00Z",
+  "no_ticks_timeout_sec": 60.0,
+  "now_utc": "2026-01-15T02:00:00Z",
+  "require_bars": {
+    "M15": 1,
+    "M5": 1
+  },
+  "require_bars_met": true,
+  "risk_unknown": 0,
+  "run_id": "truth_f377d14c8d8d4d01b1a9f222aa273563",
+  "runtime_disarmed": false,
+  "secs_to_next_bar_close": 899.905129,
+  "secs_to_next_m15_close": 899.905129,
+  "secs_to_next_m5_close": 299.905129,
+  "session_rejects": 4,
+  "signals_candidate": 0,
+  "signals_eligible": 0,
+  "sl_tp_missing": 0,
+  "start_utc": "2026-01-15T07:00:00Z",
+  "start_utc_mode": "label",
+  "status": "ok",
+  "status_path": "omega-status.json",
+  "tick_age_sec": {
+    "EURUSD": 0.0,
+    "USDJPY": 0.0
+  },
+  "tick_age_sec_summary": {
+    "avg": 0.0,
+    "max": 0.0,
+    "min": 0.0
+  },
+  "tick_status": {
+    "EURUSD": "ok",
+    "USDJPY": "ok"
+  },
+  "ticks": 1200,
+  "ticks_seen": {
+    "EURUSD": 157,
+    "USDJPY": 280
+  },
+  "top_blocked_reasons": [
+    {
+      "count": 4,
+      "reason": "session"
+    }
+  ],
+  "truth_claimed": true,
+  "truth_note": null,
+  "until_bar_close_met": true,
+  "until_bar_close_target_utc": "2026-01-15T02:00:00Z",
+  "until_bar_close_tf": "M15",
+  "until_bars": 1,
+  "warm_bars_count": {
+    "M15": {
+      "EURUSD": 41,
+      "USDJPY": 41
+    },
+    "M5": {
+      "EURUSD": 25,
+      "USDJPY": 25
+    }
+  },
+  "warmup_bars": 50,
+  "would_disarm_reason": null
+}
