@@ -1,0 +1,138 @@
+trading:
+  enabled: true
+runtime:
+  armed: true
+  dry_run: false
+  market_source: mt5
+  tick_seconds: 1
+  realtime: true
+  status_file: omega-status.json
+  journal_file: omega-journal.jsonl
+  kill_switch_file: omega-kill.switch
+  deadman_tick_sec: 300
+execution:
+  mode: mt5
+  deviation_points: 10
+  max_tick_age_sec: 10
+  max_retries: 2
+  retry_backoff_sec: 0.5
+  reject_burst_limit: 5
+  reject_burst_window_sec: 60
+  ledger_file: omega-exec-ledger.jsonl
+  magic: 26001
+  comment_max_len: 31
+market:
+  symbols: []
+risk:
+  sl_policy: atr_k
+  tp_policy: rr_fixed
+  r_per_trade_pct: 0.001
+  account_equity: 100000
+  atr_k: 1.0
+  rr_multiple: 2.0
+  min_stop_pips_by_symbol:
+    USDJPY: 5
+    EURUSD: 5
+    GBPUSD: 6
+    GBPJPY: 8
+  max_spread_pips_by_symbol:
+    USDJPY: 2.0
+    EURUSD: 2.0
+    GBPUSD: 3.0
+    GBPJPY: 4.0
+  min_sl_spread_multiple: 3.0
+prop:
+  enabled: true
+  provider: ftmo
+  day_tz: Europe/Berlin
+  daily_loss_limit_pct: 0.02
+  max_total_loss_limit_pct: 0.06
+  profit_target_pct: 0.1
+  min_trading_days: 4
+  headroom_warn_pct:
+  - 0.7
+  - 0.85
+  - 0.95
+  max_trades_per_day: 0
+  max_open_positions_total: 20
+  max_open_risk_pct: 0.0
+  news_blackout: []
+edges:
+  curry:
+    enabled: true
+    symbols:
+    - USDJPY
+    - EURUSD
+    session:
+      start_hour: 7
+      end_hour: 13
+      allowed_weekdays:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    signal:
+      pre_session_start_hour: 0
+      pre_session_end_hour: 7
+      breakout_buffer_pips: 0.0
+      atr_period: 14
+      atr_filter_percentile: 50
+  klay:
+    enabled: true
+    symbols:
+    - GBPJPY
+    - GBPUSD
+    session:
+      start_hour: 7
+      end_hour: 13
+      allowed_weekdays:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    signal:
+      pre_session_start_hour: 0
+      pre_session_end_hour: 7
+      breakout_buffer_pips: 0.0
+      atr_period: 14
+      atr_filter_percentile: 50
+    symbol_overrides:
+      GBPJPY:
+        breakout_buffer_pips: 5.0
+        atr_filter_percentile: 30
+        atr_min_percentile: 30
+  westbrook:
+    enabled: true
+    symbols:
+    - USDJPY
+    - EURUSD
+    - GBPUSD
+    - GBPJPY
+    session:
+      start_hour: 6
+      end_hour: 20
+      allowed_weekdays:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+    signal:
+      trend_ma_period: 10
+      rsi_period: 2
+      rsi_oversold: 40
+      rsi_overbought: 90
+      atr_period: 14
+      atr_filter_percentile: 75
+      atr_min_percentile: 20
+      max_trades_per_day: 10
+      ny_session_start_hour: 6
+      ny_session_end_hour: 20
+      require_h1_trend: true
+logging:
+  level: INFO
+  file: logs/omega.log
+  max_bytes: 1000000
+  backups: 3
